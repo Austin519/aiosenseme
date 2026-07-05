@@ -684,7 +684,7 @@ class SensemeDevice:
             self.start()
         try:
             await asyncio.wait(
-                [self._first_update.wait(), self._is_connected.wait()],
+                [asyncio.ensure_future(self._first_update.wait()), asyncio.ensure_future(self._is_connected.wait())],
                 timeout=timeout_seconds,
             )
         except asyncio.TimeoutError:
